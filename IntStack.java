@@ -45,7 +45,25 @@ public class IntStack {
     // crashes. Before line 1, add the same if that peek has.
     public int pop() {
         // TODO Step 1, then Step 2
-        return 0;
+        if (isEmpty()) {
+            throw new IllegalStateException("stack is empty");
+        }
+    
+        int item = top.item;
+        top = top.next;
+        return item;
+    }
+    
+    public int size() {
+        int count = 0;
+    
+        Node current = top;
+        while (current != null) {
+            count = count + 1;
+            current = current.next;
+        }
+    
+        return count;
     }
 
     // Step 3: return how many items are on the stack.
